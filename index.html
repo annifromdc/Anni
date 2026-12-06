@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&display=swap" rel="stylesheet">
+<style>
+:root{--card:#242429;--panel:#2c2d32;--line:#393a3f;--text:#dbdee1;--mute:#b5bac1;--blue:#5aa0ff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"gg sans","Noto Sans","Helvetica Neue",Arial,sans-serif;color:var(--text);background:#0d0b24;
+  display:flex;justify-content:center;align-items:flex-start;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.shade{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(8,6,28,.15),rgba(8,6,28,.5))}
+main{width:100%;max-width:420px;padding:max(22px,env(safe-area-inset-top)) 14px max(90px,env(safe-area-inset-bottom));margin:auto 0}
+.profile{background:rgba(36,36,41,.97);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.banner{height:112px;background:#fff center/cover no-repeat}
+.body{position:relative;padding:0 22px 22px}
+.avatar{position:relative;width:126px;height:57px;margin-top:0}
+.avatar img{position:absolute;left:0;top:-72px;width:126px;height:129px;display:block}
+.avatar.circle{height:57px}
+.avatar.circle img{width:104px;height:104px;top:-52px;left:6px;border-radius:50%;object-fit:cover;border:6px solid var(--card)}
+.badge{position:absolute;left:83px;top:-14px;width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.circle .badge{left:80px;top:26px;top:-2px}
+.sdot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#80848e}
+.sdot.online{background:#23a55a}.sdot.idle{background:#f0b232}.sdot.dnd{background:#f23f43}
+.sdot.dnd::after{content:"";width:12px;height:4px;border-radius:2px;background:var(--card)}
+.sdot.idle::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--card);transform:translate(-3px,-3px)}
+.sdot.offline::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--card)}
+.sdot.online::after{content:none}
+.bubble{--bub:var(--panel);position:absolute;left:144px;right:20px;top:-8px;min-height:72px;background:var(--bub);border-radius:18px;padding:12px 14px;
+  display:flex;gap:9px;align-items:center;color:#8e9199;font-style:italic;font-size:14.5px;line-height:1.3}
+.bubble::before,.bubble::after{content:"";position:absolute;border-radius:50%;background:var(--bub)}
+.bubble::before{width:14px;height:14px;left:-12px;top:-14px;background:#111214}
+.bubble::after{width:26px;height:26px;left:12px;top:-12px;border-radius:50% 50% 0 0}
+.plus{flex:none;width:22px;height:22px;border-radius:50%;background:#80848e;color:var(--bub);font:700 18px/22px sans-serif;text-align:center;font-style:normal}
+.name{display:flex;align-items:center;gap:10px;margin-top:20px}
+h1{font:400 27px/1.1 "Zen Dots",sans-serif;color:#fff;letter-spacing:.04em}
+.clan{font-size:13px;background:var(--panel);border-radius:8px;padding:3px 7px;color:var(--mute)}
+.user{margin-top:8px;font-size:15px;color:#fff;display:flex;gap:8px;align-items:center}
+.user button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tag{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:#fff}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 9px;font-size:17px;display:flex;gap:5px;align-items:center}
+.chip b{font-size:14px;color:var(--mute)}
+.notice{position:relative;margin-top:16px;background:#212a38;border:1px solid #4a8be0;border-radius:10px;padding:13px 40px 13px 14px;font-size:14.5px;line-height:1.5}
+.notice button{all:unset;cursor:pointer;position:absolute;right:12px;top:10px;color:var(--mute);font-size:20px;line-height:1}
+.bio{margin-top:16px;font-size:14.5px;line-height:1.5;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.bio.open{-webkit-line-clamp:unset;display:block}
+.more{all:unset;cursor:pointer;display:block;margin-top:10px;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.act{margin-top:16px;background:var(--panel);border-radius:12px;padding:12px}
+.act small{display:block;font-size:12.5px;color:var(--mute);margin-bottom:9px;font-weight:700}
+.act-row{display:flex;gap:12px;align-items:center}
+.art{width:60px;height:60px;border-radius:8px;flex:none;background:linear-gradient(160deg,#3b2a7a,#c0467f) center/cover}
+.act-t{min-width:0;flex:1}
+.act-t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song{font-weight:700;font-size:14.5px;color:#fff}.artist{font-size:13.5px;color:var(--mute)}
+.track{height:4px;border-radius:4px;background:#4e5058;margin-top:9px;overflow:hidden}
+.track b{display:block;height:100%;width:0;background:#1db954}
+.menu{margin-top:18px;background:var(--panel);border-radius:14px;padding:0 6px}
+.row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:16px 12px;cursor:pointer;color:var(--mute);font-size:16px;text-decoration:none}
+.row+.row{border-top:1px solid var(--line)}
+.row:hover{color:#fff}
+.row .ic{width:22px;text-align:center;font-size:18px;flex:none}
+.row .lbl{flex:1}
+.new{background:#5865f2;color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.chev{font-size:20px}
+.sound{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+  background:rgba(20,18,40,.6);backdrop-filter:blur(10px);color:#fff;font-size:20px;cursor:pointer}
+:focus-visible{outline:3px solid #7be7ff;outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111214;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<video id="bg" autoplay muted loop playsinline preload="auto"></video>
+<div class="shade"></div>
+<main>
+  <article class="profile">
+    <div class="banner" id="banner"></div>
+    <div class="body">
+      <div class="avatar" id="avatar"><img id="avImg" alt=""><span class="badge"><span class="sdot" id="sdot"></span></span></div>
+      <div class="bubble" id="bubble"><span class="plus" id="thoughtIcon">+</span><span id="thought"></span></div>
+      <div class="name"><h1 id="name"></h1><span class="clan" id="clan"></span></div>
+      <div class="user"><button id="user" type="button" title="Copy username"></button><span>•</span></div>
+      <div class="tag"><span id="tagline"></span><span id="chips" style="display:contents"></span></div>
+      <div class="notice" id="notice"><span id="noticeText"></span><button id="noticeX" type="button" aria-label="Dismiss">×</button></div>
+      <div class="bio" id="bio"></div>
+      <button class="more" id="more" type="button" hidden>View Full Bio</button>
+      <div class="act" id="act" hidden>
+        <small id="actHead">Listening to Spotify</small>
+        <div class="act-row"><div class="art" id="art"></div>
+          <div class="act-t"><div class="song" id="song"></div><div class="artist" id="artist"></div><div class="track"><b id="bar"></b></div></div></div>
+      </div>
+      <nav class="menu" id="menu"></nav>
+    </div>
+  </article>
+</main>
+<button class="sound" id="sound" type="button" aria-label="Turn sound on">🔇</button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   EDIT EVERYTHING HERE. Leave a value empty ("") to hide that part.
+   Live Spotify + status: join discord.gg/lanyard, then paste your
+   Discord User ID below (Discord > Advanced > Developer Mode > Copy User ID).
+   ===================================================================== */
+const CONFIG = {
+  video: "video.mp4",
+  discordId: "1152256236398592012",                         // e.g. "123456789012345678"
+  banner: { color: "#ffffff", image: "" },
+  avatar: { src: "avatar.png", circle: false },   // circle:true crops a plain photo into a round avatar
+  status: "dnd",                         // online | idle | dnd | offline (used until Lanyard connects)
+  thought: {                             // the bubble next to your avatar
+    text: "Road to straight 1k members .gg/Raphael",   // one sentence, or a list to rotate: ["one", "two", "three"]
+    icon: "+",                           // the round icon on the left ("" hides it, emoji works too: "💭")
+    background: "#2c2d32",               // bubble color
+    color: "#8e9199",                    // text color
+    italic: true,
+    seconds: 5                           // how long each sentence shows when you use a list
+  },
+  displayName: "ANNI",
+  clanTag: "☄",
+  username: "just_simply_another_guy",
+  tagline: "Founder/Raphael",
+  chips: [["🩵"], ["🐍", "🏅"]],       // each chip is a list of icons or short text
+  notice: "Welcome to my profile. Add me on Discord and say hi only for feedback or reports.",
+  bio: "These are the nights that never die~",
+  rows: [                                // type:"status" shows live status; copy:true copies the username; href opens a link
+    { icon: "✎", label: "Add me on Discord", badge: "NEW", copy: true },
+    { type: "status" },
+    { icon: "🎖", label: "Badges" },
+    { icon: "◈", label: "800 Orbs", badge: "NEW", chevron: true }
+  ]
+};
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const STATUS = { online:"Online", idle:"Idle", dnd:"Do Not Disturb", offline:"Offline" };
+const C = CONFIG;
+
+function rich(el, text){ // **bold** only, no HTML
+  el.textContent = "";
+  text.split("**").forEach((part,i)=>{ if(!part) return; const n = i%2 ? document.createElement("strong") : document.createElement("span"); n.textContent = part; el.append(n); });
+}
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),1800); }
+async function copyUser(){ try{ await navigator.clipboard.writeText(C.username); }catch(_){} toast("Copied " + C.username); }
+
+/* video + sound */
+const v = $("bg"); v.src = C.video; v.play().catch(()=>{});
+$("sound").onclick = () => { v.muted = !v.muted; v.play().catch(()=>{}); $("sound").textContent = v.muted ? "🔇" : "🔊"; };
+
+/* static content */
+$("banner").style.backgroundColor = C.banner.color;
+if (C.banner.image) $("banner").style.backgroundImage = `url("${C.banner.image}")`;
+$("avImg").src = C.avatar.src; if (C.avatar.circle) $("avatar").classList.add("circle");
+$("name").textContent = C.displayName; $("clan").textContent = C.clanTag; $("clan").hidden = !C.clanTag;
+$("user").textContent = C.username; $("user").onclick = copyUser;
+$("tagline").textContent = C.tagline;
+C.chips.forEach(items => { const c = document.createElement("span"); c.className = "chip"; items.forEach(i => { const s = document.createElement("span"); s.textContent = i; c.append(s); }); $("chips").append(c); });
+const T = typeof C.thought === "string" ? { text: C.thought } : (C.thought || {});
+const lines = [].concat(T.text || []).filter(Boolean);
+if (lines.length){
+  const b = $("bubble");
+  if (T.background) b.style.setProperty("--bub", T.background);
+  if (T.color) b.style.color = T.color;
+  if (T.italic === false) b.style.fontStyle = "normal";
+  $("thoughtIcon").textContent = T.icon === undefined ? "+" : T.icon; $("thoughtIcon").hidden = !$("thoughtIcon").textContent;
+  let i = 0; $("thought").textContent = lines[0];
+  if (lines.length > 1) setInterval(() => { i = (i + 1) % lines.length; $("thought").textContent = lines[i]; }, (T.seconds || 5) * 1000);
+} else $("bubble").hidden = true;
+if (C.notice) { $("noticeText").textContent = C.notice; $("noticeX").onclick = () => $("notice").hidden = true; } else $("notice").hidden = true;
+rich($("bio"), C.bio);
+requestAnimationFrame(() => { if ($("bio").scrollHeight > $("bio").clientHeight + 2) $("more").hidden = false; });
+$("more").onclick = () => { const o = $("bio").classList.toggle("open"); $("more").textContent = o ? "Show less" : "View Full Bio"; };
+
+/* menu rows */
+let statusLabel = null;
+C.rows.forEach(r => {
+  const row = document.createElement(r.href ? "a" : "button"); row.className = "row"; if (r.href) { row.href = r.href; row.target = "_blank"; row.rel = "noopener"; }
+  const ic = document.createElement("span"); ic.className = "ic";
+  const lbl = document.createElement("span"); lbl.className = "lbl";
+  if (r.type === "status") { const d = document.createElement("span"); d.className = "sdot"; d.id = "rowDot"; d.style.cssText = "width:18px;height:18px"; ic.append(d); statusLabel = lbl; }
+  else { ic.textContent = r.icon || ""; lbl.textContent = r.label; }
+  row.append(ic, lbl);
+  if (r.badge) { const b = document.createElement("span"); b.className = "new"; b.textContent = r.badge; row.append(b); }
+  if (r.type === "status" || r.chevron || r.href) { const c = document.createElement("span"); c.className = "chev"; c.textContent = "›"; row.append(c); }
+  if (r.copy) row.onclick = copyUser;
+  $("menu").append(row);
+});
+
+/* status */
+function setStatus(s){
+  s = STATUS[s] ? s : "offline";
+  $("sdot").className = "sdot " + s;
+  const d = $("rowDot"); if (d) d.className = "sdot " + s;
+  if (statusLabel) statusLabel.textContent = STATUS[s];
+}
+setStatus(C.status);
+
+/* Spotify activity */
+let sp = null, timer = null;
+function tick(){ if(!sp) return; const {start,end} = sp.timestamps; $("bar").style.width = Math.min(100, Math.max(0,(Date.now()-start)/(end-start)*100)) + "%"; }
+function showSong(data){
+  clearInterval(timer);
+  if (data && data.listening_to_spotify && data.spotify){
+    sp = data.spotify; $("act").hidden = false;
+    $("song").textContent = sp.song; $("artist").textContent = "by " + sp.artist.replace(/;/g, ","); $("art").style.backgroundImage = `url("${sp.album_art_url}")`;
+    tick(); timer = setInterval(tick, 1000);
+  } else { sp = null; $("act").hidden = true; }
+}
+function connect(){
+  const ws = new WebSocket("wss://api.lanyard.rest/socket"); let beat;
+  ws.onmessage = e => { const m = JSON.parse(e.data);
+    if (m.op === 1){ ws.send(JSON.stringify({op:2,d:{subscribe_to_id:C.discordId}})); beat = setInterval(()=>ws.send(JSON.stringify({op:3})), m.d.heartbeat_interval); }
+    else if (m.op === 0){ setStatus(m.d.discord_status); showSong(m.d); } };
+  ws.onclose = () => { clearInterval(beat); setTimeout(connect, 5000); };
+  ws.onerror = () => ws.close();
+}
+if (C.discordId) connect();
+else { const n = Date.now(); showSong({listening_to_spotify:true, spotify:{song:"Sample song title", artist:"Sample artist", album_art_url:"", timestamps:{start:n-62000,end:n+118000}}}); $("actHead").textContent = "Preview: add your Discord ID to show your real song"; }
+</script>
+</body>
+</html>
